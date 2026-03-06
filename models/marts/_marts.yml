@@ -1,9 +1,11 @@
 version: 2
 
 models:
+
   - name: fact_procedures
     description: "Tabla de hechos: procedimientos médicos por encounter."
     columns:
+
       - name: patient_id
         tests:
           - not_null
@@ -11,10 +13,15 @@ models:
       - name: encounter_id
         tests:
           - not_null
+          - relationships:
+              to: ref('dim_encounter')
+              field: encounter_id
 
       - name: base_cost
         tests:
           - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
 
   - name: dim_patient
     description: "Dimensión paciente."
@@ -27,3 +34,19 @@ models:
 
   - name: dim_date
     description: "Dimensión calendario derivada."
+
+  - name: dim_state
+    description: "Dimensión demográfica por estado."
+    columns:
+
+      - name: unemployment_rate
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 100
+
+      - name: poverty_rate
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+              max_value: 100

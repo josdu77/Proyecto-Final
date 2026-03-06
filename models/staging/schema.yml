@@ -2,9 +2,10 @@ version: 2
 
 sources:
   - name: raw
-    schema: public
+    schema: main
     tables:
       - name: patients
       - name: encounters
       - name: payers
       - name: procedures
+      - name: state_demographics

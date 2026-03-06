@@ -41,3 +41,6 @@ left join encounters e
 
 left join payers py
     on e.payer_id = py.payer_id
+    
+left join {{ ref('dim_state') }} s
+    on pa.state = s.state
